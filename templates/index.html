@@ -3,6 +3,39 @@
 {% block title %}My Not Boring Portfolio{% endblock %}
 {% block body_class %}is-home{% endblock %}
 
+{% block head_extra %}
+{% set description = "Cassidy Dobratz is a Data & ML Engineer building scalable ML pipelines, real-time data systems and AI automation with Python, Rust and cloud platforms" %}
+{% set home_url = "https://cassidydobratz.com" ~ url_for("index") %}
+<meta name="description" content="{{ description }}">
+<script type="application/ld+json">
+{{ {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "name": "Cassidy Dobratz",
+            "url": home_url,
+            "description": description,
+            "sameAs": [
+                "https://twitter.com/cdobratz",
+                "https://github.com/cdobratz"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "name": "My Not Boring Portfolio",
+            "url": home_url,
+            "description": description,
+            "author": {
+                "@type": "Person",
+                "name": "Cassidy Dobratz"
+            }
+        }
+    ]
+} | tojson }}
+</script>
+{% endblock %}
+
 {% block content %}
 <div class="sky" aria-hidden="true"></div>
 <div class="stage" data-meadow tabindex="0" role="application" aria-label="A man and his dog in a field with one object between them. Scroll, drag, or use the arrow keys to swap the object."></div>

@@ -2,6 +2,25 @@
 
 {% block title %}Blog | Cassidy Dobratz{% endblock %}
 
+{% block head_extra %}
+{% set description = "Cassidy Dobratz is a Data & ML Engineer building scalable ML pipelines, real-time data systems and AI automation with Python, Rust and cloud platforms" %}
+<meta name="description" content="{{ description }}">
+<script type="application/ld+json">
+{{ {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Blog",
+    "url": "https://cassidydobratz.com" ~ url_for("blog"),
+    "description": description,
+    "author": {
+        "@type": "Person",
+        "name": "Cassidy Dobratz",
+        "url": "https://cassidydobratz.com" ~ url_for("index")
+    }
+} | tojson }}
+</script>
+{% endblock %}
+
 {% block content %}
 <div class="page">
     <p class="kicker">Everything, newest first</p>
