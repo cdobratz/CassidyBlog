@@ -4,6 +4,20 @@
 
 {% block head_extra %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script type="application/ld+json">
+{{ {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "datePublished": post.date_obj.strftime("%Y-%m-%d"),
+    "description": post.summary,
+    "url": "https://cassidydobratz.com" ~ url_for("post", slug=post.slug),
+    "author": {
+        "@type": "Person",
+        "name": "Cassidy Dobratz"
+    }
+} | tojson }}
+</script>
 {% endblock %}
 
 {% block content %}
